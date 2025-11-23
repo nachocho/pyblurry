@@ -1,0 +1,6 @@
+blur-detector
+filetype
+numpy
+opencv-python
+scikit-image
+send2trash

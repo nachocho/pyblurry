@@ -1,0 +1,97 @@
+{
+  "laplacian-simple": {
+    "confidence": 1.0,
+    "elapsed_time": "00:00.076",
+    "is_blurry": {
+      "efficiency": 1.0,
+      "success_count": 60,
+      "failed_count": 0,
+      "failed_images": []
+    },
+    "not_blurry": {
+      "efficiency": 1.0,
+      "success_count": 60,
+      "failed_count": 0,
+      "failed_images": []
+    }
+  },
+  "laplacian-local-blur": {
+    "confidence": 1.0,
+    "elapsed_time": "00:00.426",
+    "is_blurry": {
+      "efficiency": 1.0,
+      "success_count": 60,
+      "failed_count": 0,
+      "failed_images": []
+    },
+    "not_blurry": {
+      "efficiency": 1.0,
+      "success_count": 60,
+      "failed_count": 0,
+      "failed_images": []
+    }
+  },
+  "laplacian-face-detection": {
+    "confidence": 1.0,
+    "elapsed_time": "00:02.150",
+    "is_blurry": {
+      "efficiency": 1.0,
+      "success_count": 60,
+      "failed_count": 0,
+      "failed_images": []
+    },
+    "not_blurry": {
+      "efficiency": 1.0,
+      "success_count": 60,
+      "failed_count": 0,
+      "failed_images": []
+    }
+  },
+  "perceptual-robust": {
+    "confidence": 0.975,
+    "elapsed_time": "02:14.146",
+    "is_blurry": {
+      "efficiency": 0.9833333333333333,
+      "success_count": 59,
+      "failed_count": 1,
+      "failed_images": [
+        "blurry_060.jpg"
+      ]
+    },
+    "not_blurry": {
+      "efficiency": 0.9666666666666667,
+      "success_count": 58,
+      "failed_count": 2,
+      "failed_images": [
+        "not_blurry_049.jpg",
+        "not_blurry_057.jpg"
+      ]
+    }
+  },
+  "fast-fourier-transform": {
+    "confidence": 0.925,
+    "elapsed_time": "00:01.286",
+    "is_blurry": {
+      "efficiency": 0.85,
+      "success_count": 51,
+      "failed_count": 9,
+      "failed_images": [
+        "blurry_011.jpg",
+        "blurry_013.jpg",
+        "blurry_023.jpg",
+        "blurry_024.jpg",
+        "blurry_033.jpg",
+        "blurry_038.jpg",
+        "blurry_041.jpg",
+        "blurry_053.jpg",
+        "blurry_060.jpg"
+      ]
+    },
+    "not_blurry": {
+      "efficiency": 1.0,
+      "success_count": 60,
+      "failed_count": 0,
+      "failed_images": []
+    }
+  }
+}
