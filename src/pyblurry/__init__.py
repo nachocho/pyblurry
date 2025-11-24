@@ -95,11 +95,13 @@ def remove_images(in_path: str,
         "blurry": 0,
         "corrupt": 0,
         "removed": 0,
-        "errors": 0
+        "bytes": 0,
+        "errors": 0,
     }
 
     def _remove_path(p: str):
         try:
+            fs = path.getsize(p)
             if send_to_recycle_bin:
                 send2trash(p)
             else:
@@ -108,6 +110,7 @@ def remove_images(in_path: str,
                 else:
                     remove(p)
             result["removed"] += 1
+            result["bytes"] += fs
         except:
             result["errors"] += 1
 
