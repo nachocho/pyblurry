@@ -4,7 +4,7 @@ from pyblurry import analyzer_classes
 from pyblurry.utils import format_seconds_to_m_s_ms, load_image
 
 
-data_path = Path("//tests/data")
+data_path = Path("../tests/data")
 json_filepath = data_path / "analysis.json"
 blurry_image_filepaths = [
     item.resolve()

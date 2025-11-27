@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pyblurry"
-version = "1.0.1"
+version = "1.0.2"
 authors = [
   { name="Javier Treviño", email="javier.trevino@gmail.com" },
 ]
@@ -21,11 +21,12 @@ keywords = ["image", "blur", "detection", "blurry", "laplacian"]
 license = "MIT"
 license-files = ["LICEN[CS]E*"]
 dependencies = [
+    "appdirs",
     "blur-detector",
     "filetype",
     "numpy",
     "opencv-python",
-    "scikit-image",
+    "Pillow",
     "send2trash",
 ]
 

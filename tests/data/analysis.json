@@ -1,7 +1,7 @@
 {
   "laplacian-simple": {
     "confidence": 1.0,
-    "elapsed_time": "00:00.076",
+    "elapsed_time": "00:00.103",
     "is_blurry": {
       "efficiency": 1.0,
       "success_count": 60,
@@ -17,7 +17,7 @@
   },
   "laplacian-local-blur": {
     "confidence": 1.0,
-    "elapsed_time": "00:00.426",
+    "elapsed_time": "00:00.408",
     "is_blurry": {
       "efficiency": 1.0,
       "success_count": 60,
@@ -33,7 +33,7 @@
   },
   "laplacian-face-detection": {
     "confidence": 1.0,
-    "elapsed_time": "00:02.150",
+    "elapsed_time": "00:02.198",
     "is_blurry": {
       "efficiency": 1.0,
       "success_count": 60,
@@ -48,8 +48,8 @@
     }
   },
   "perceptual-robust": {
-    "confidence": 0.975,
-    "elapsed_time": "02:14.146",
+    "confidence": 0.9666666666666666,
+    "elapsed_time": "02:12.676",
     "is_blurry": {
       "efficiency": 0.9833333333333333,
       "success_count": 59,
@@ -59,18 +59,19 @@
       ]
     },
     "not_blurry": {
-      "efficiency": 0.9666666666666667,
-      "success_count": 58,
-      "failed_count": 2,
+      "efficiency": 0.95,
+      "success_count": 57,
+      "failed_count": 3,
       "failed_images": [
         "not_blurry_049.jpg",
+        "not_blurry_050.jpg",
         "not_blurry_057.jpg"
       ]
     }
   },
   "fast-fourier-transform": {
     "confidence": 0.925,
-    "elapsed_time": "00:01.286",
+    "elapsed_time": "00:01.364",
     "is_blurry": {
       "efficiency": 0.85,
       "success_count": 51,

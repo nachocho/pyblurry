@@ -4,7 +4,7 @@ from pyblurry import analyzer_classes
 from pyblurry.utils import load_image
 
 
-data_path = Path("//tests/data")
+data_path = Path("../tests/data")
 csv_filepath = data_path / "analysis.csv"
 
 blurry_image_filepaths = [

@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from numpy.typing import NDArray
-from pyblurry.utils import load_image, resize_image
+from pyblurry.utils import load_image, resize_image, CannotResizeImageError
 from time import perf_counter
 from typing import Optional
 
@@ -23,7 +23,9 @@ class BaseAnalysis(ABC):
         """The image being analyzed as a numpy array."""
 
         if image_filepath:
-            self.image = load_image(image_filepath=image_filepath, grayscale=True, verbose=False)
+            self.image = load_image(image_filepath=image_filepath,
+                                    grayscale=True,
+                                    except_if_animated=True)
 
     def analyze(self, resize: bool = True) -> dict:
         """ Analyzes the image to determine if it is blurry.
@@ -33,9 +35,12 @@ class BaseAnalysis(ABC):
         """
         if self.image is None:
             raise Exception('Image must be set or loaded from file.')
-        img, resized = (resize_image(image=self.image)
-                        if resize else
-                        (self.image, False))
+        img, resized = (self.image, False)
+        if resize:
+            try:
+                img, resized = resize_image(image=self.image)
+            except CannotResizeImageError:
+                pass
         analysis = {
             "method": self.ALGORITHM_NAME,
             "confidence": self.CONFIDENCE_FACTOR,

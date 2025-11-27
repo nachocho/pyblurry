@@ -1,6 +1,7 @@
+appdirs
 blur-detector
 filetype
 numpy
 opencv-python
-scikit-image
+Pillow
 send2trash

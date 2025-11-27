@@ -1,5 +1,9 @@
+import appdirs
+import logging
+from logging.handlers import RotatingFileHandler
 from numpy.typing import NDArray
 from os import (
+    makedirs,
     path,
     remove,
     walk,
@@ -28,6 +32,19 @@ analyzer_classes = (
     FastFourierTransformAnalysis,
 )
 analyzer_algorithms = tuple(analyzer_class.ALGORITHM_NAME for analyzer_class in analyzer_classes)
+logging.basicConfig(
+    level=logging.ERROR,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    datefmt='%Y-%m-%d %H:%M:%S'
+)
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.ERROR)
+logs_path = appdirs.user_log_dir("pyblurry", "TreCoSoft")
+if not path.isdir(logs_path):
+    makedirs(logs_path)
+file_handler = RotatingFileHandler(logs_path + "/pyblurry.log", maxBytes=5 * 1024 * 1024, backupCount=3)
+file_handler.setFormatter(logging.Formatter('%(asctime)s - %(levelname)s - %(message)s'))
+logger.addHandler(file_handler)
 
 
 @suppress_output
@@ -45,7 +62,9 @@ def analyze(image: Union[str, NDArray],
         "elapsed_time": 0.0,
     }
     if isinstance(image, str):
-        image = load_image(image_filepath=image, grayscale=True, verbose=False)
+        image = load_image(image_filepath=image,
+                           grayscale=True,
+                           except_if_animated=True)
     for analyzer_class in analyzer_classes:
         if analyzer_class.ALGORITHM_NAME not in use_algorithms or analyzer_class.ALGORITHM_NAME in exclude_algorithms:
             continue
@@ -66,7 +85,9 @@ def is_blurry(image: Union[str, NDArray]) -> bool:
     """
     analyzer = LaplacianSimpleAnalysis()
     if isinstance(image, str):
-        image = load_image(image_filepath=image, grayscale=True, verbose=False)
+        image = load_image(image_filepath=image,
+                           grayscale=True,
+                           except_if_animated=True)
     analyzer.image = image
     analysis = analyzer.analyze()
     return analysis["is_blurry"]
@@ -100,47 +121,48 @@ def remove_images(in_path: str,
     }
 
     def _remove_path(p: str):
-        try:
-            fs = path.getsize(p)
-            if send_to_recycle_bin:
-                send2trash(p)
+        fs = path.getsize(p)
+        if send_to_recycle_bin:
+            send2trash(p)
+        else:
+            if path.isdir(p):
+                rmtree(p)
             else:
-                if path.isdir(p):
-                    rmtree(p)
-                else:
-                    remove(p)
-            result["removed"] += 1
-            result["bytes"] += fs
-        except:
-            result["errors"] += 1
+                remove(p)
+        result["removed"] += 1
+        result["bytes"] += fs
 
     def _process_file(fp: str):
-        result["files"] += 1
-        if is_file_image(filepath=fp):
-            result["images"] += 1
-            remove_fp = False
-            img_array = None
-            try:
-                img_array = load_image(image_filepath=fp,
-                                       grayscale=True,
-                                       except_if_corrupt=True,
-                                       verbose=False)
-            except CorruptImageError:
-                result["corrupt"] += 1
-                if if_corrupt:
-                    remove_fp = True
-                else:
-                    # Load the image again to determine if it is blurry
+        try:
+            result["files"] += 1
+            if is_file_image(filepath=fp):
+                result["images"] += 1
+                remove_fp = False
+                img_array = None
+                try:
                     img_array = load_image(image_filepath=fp,
                                            grayscale=True,
-                                           except_if_corrupt=False,
-                                           verbose=False)
-            if not remove_fp and is_blurry(image=img_array):
-                result["blurry"] += 1
-                if if_blurry:
-                    remove_fp = True
-            if remove_fp:
-                _remove_path(p=fp)
+                                           except_if_animated=True,
+                                           except_if_corrupt=True)
+                except CorruptImageError:
+                    result["corrupt"] += 1
+                    if if_corrupt:
+                        remove_fp = True
+                    else:
+                        # Load the image again to determine if it is blurry
+                        img_array = load_image(image_filepath=fp,
+                                               grayscale=True,
+                                               except_if_corrupt=False)
+                if not remove_fp and is_blurry(image=img_array):
+                    result["blurry"] += 1
+                    if if_blurry:
+                        remove_fp = True
+                if remove_fp:
+                    _remove_path(p=fp)
+        except Exception as e:
+            result["errors"] += 1
+            logger.error(f"An exception was raised while processing '{fp}':")
+            logger.exception(e)
 
     if path.isfile(in_path):
         _process_file(fp=in_path)
